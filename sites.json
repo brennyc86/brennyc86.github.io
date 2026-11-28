@@ -23,6 +23,15 @@
       "status": "pre-alpha"
     },
     {
+      "naam": "Zoutvoet-eiland",
+      "icoon": "🏝️",
+      "url": "https://brennyc86.github.io/zoutvoet-eiland/",
+      "repo": "zoutvoet-eiland",
+      "omschrijving": "3D-avontuur: loop rond op een eiland, verzamel strandgoed, repareer je boot en vaar naar de schat",
+      "soort": "game",
+      "status": "pre-alpha"
+    },
+    {
       "naam": "Westerly zoeker",
       "icoon": "⛵",
       "url": "https://brennyc86.github.io/westerlyzoeker/",
