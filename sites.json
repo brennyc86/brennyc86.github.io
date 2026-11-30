@@ -1,6 +1,7 @@
 {
   "verborgen": [
     "BKOS-NUI",
+    "BKOS-Brug",
     "brennyc86.github.io"
   ],
   "sites": [
@@ -60,10 +61,10 @@
     },
     {
       "naam": "BKOS Brug",
-      "icoon": "🧭",
-      "url": "https://brennyc86.github.io/BKOS-Brug/",
-      "repo": "BKOS-Brug",
-      "omschrijving": "Boordcomputer-app: IO-paneel en netwerk (webapp)",
+      "icoon": "⚓",
+      "url": "https://brennyc86.github.io/BKOS-NUI/app/",
+      "repo": "BKOS-NUI",
+      "omschrijving": "Je boordcomputer overal bedienen: inloggen met Google (internet) of via Bluetooth",
       "soort": "webtool",
       "status": "experiment"
     },
