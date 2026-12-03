@@ -12,7 +12,8 @@
       "repo": "tijdkompas",
       "omschrijving": "Planner werk/privé/hobby: projecten, taken, urgent/belangrijk en automatisch inroosteren",
       "soort": "app",
-      "status": "alpha"
+      "status": "alpha",
+      "gemaakt_door": ["Claude"]
     },
     {
       "naam": "OV-manager",
@@ -21,7 +22,8 @@
       "repo": "ov-simulator",
       "omschrijving": "OV-simulator van Nederland: lijnen, dienstregeling, vloot en overleg",
       "soort": "game",
-      "status": "pre-alpha"
+      "status": "pre-alpha",
+      "gemaakt_door": ["Claude"]
     },
     {
       "naam": "Zoutvoet-eiland",
@@ -30,7 +32,8 @@
       "repo": "zoutvoet-eiland",
       "omschrijving": "3D-avontuur: loop rond op een eiland, verzamel strandgoed, repareer je boot en vaar naar de schat",
       "soort": "game",
-      "status": "pre-alpha"
+      "status": "pre-alpha",
+      "gemaakt_door": ["Claude"]
     },
     {
       "naam": "Westerly zoeker",
@@ -39,7 +42,8 @@
       "repo": "westerlyzoeker",
       "omschrijving": "Westerly-zeilboten: prijzen, biedingen, veilingen en archief",
       "soort": "webtool",
-      "status": "experiment"
+      "status": "experiment",
+      "gemaakt_door": ["Claude"]
     },
     {
       "naam": "Autozoeker",
@@ -48,7 +52,8 @@
       "repo": "autozoeker",
       "omschrijving": "Goedkope hoge MPV voor de mini-camper",
       "soort": "webtool",
-      "status": "experiment"
+      "status": "experiment",
+      "gemaakt_door": ["Claude"]
     },
     {
       "naam": "Reisplanner P+Trein",
@@ -57,7 +62,8 @@
       "repo": "reisplanner",
       "omschrijving": "Auto naar gratis P-station, trein verder, met laatste en laatste snelle terugreis",
       "soort": "webtool",
-      "status": "experiment"
+      "status": "experiment",
+      "gemaakt_door": ["Claude"]
     },
     {
       "naam": "BKOS Brug",
@@ -66,7 +72,8 @@
       "repo": "BKOS-NUI",
       "omschrijving": "Je boordcomputer overal bedienen: inloggen met Google (internet) of via Bluetooth",
       "soort": "webtool",
-      "status": "experiment"
+      "status": "experiment",
+      "gemaakt_door": ["Claude"]
     },
     {
       "naam": "Bestand uploaden",
@@ -75,7 +82,18 @@
       "repo": "brennyc86.github.io",
       "omschrijving": "Bestanden uploaden voor Claude (staat alleen open als Claude hem openzet)",
       "soort": "webtool",
-      "status": "experiment"
+      "status": "experiment",
+      "gemaakt_door": ["Claude"]
+    },
+    {
+      "naam": "Boter-kaas-en-eieren",
+      "icoon": "⭕",
+      "url": "https://brennyc86.github.io/tic-tac-toe/",
+      "repo": "tic-tac-toe",
+      "omschrijving": "Klassiek boter-kaas-en-eieren tegen de computer. Computer wint direct als het kan, blokkeert anders, anders willekeurig.",
+      "soort": "game",
+      "status": "experiment",
+      "gemaakt_door": ["Grok"]
     }
   ]
 }
