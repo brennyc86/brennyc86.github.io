@@ -38,3 +38,5 @@ a.k{align-items:flex-start}
 .statusuitleg{margin-top:28px;font-size:12px;color:var(--meta)}
 .statusuitleg dl{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center;margin:8px 0 0}
 .statusuitleg dd{margin:0}
+
+.makers{font-size:11px;color:var(--accent);font-weight:600;opacity:.9}
