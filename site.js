@@ -12,14 +12,13 @@ const STATUS = {
   beta: ['Bèta', 'Vrijwel compleet; vooral nog testen en schaven.'],
   stabiel: ['Stabiel', 'Af en betrouwbaar in gebruik.'],
 };
-const AI = 'Alles hier zijn AI-gegenereerde apps, games en webtools, gemaakt met Claude naar idee van Brendan Koster.';
+const AI = 'Alles hier zijn AI-gegenereerde apps, games en webtools. Gemaakt door Claude en Grok naar idee van Brendan Koster.';
 
 const script = document.currentScript, soort = script.dataset.soort || '', basis = script.dataset.basis || '';
 const $ = id => document.getElementById(id);
-const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&', '<': '<', '>': '>', '"': '"' }[c]));
 const datum = d => d ? new Date(d).toLocaleDateString('nl-NL', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
 
-// laatste aanpassing: datum van de laatste commit op de hoofdtak (een uur bewaard, om de GitHub-limiet te sparen)
 async function laatsteAanpassing(repo) {
   const sl = 'laatst:' + repo, oud = JSON.parse(sessionStorage.getItem(sl) || 'null');
   if (oud && Date.now() - oud.t < 3600e3) return oud.d;
@@ -32,15 +31,20 @@ async function laatsteAanpassing(repo) {
   } catch { return null; }
 }
 
-const kaart = (s, nieuw) => `<a class="k ${nieuw ? 'nieuw' : ''}" href="${esc(s.url)}"><span class="i">${esc(s.icoon || '🔗')}</span><span>
+const kaart = (s, nieuw) => {
+  const makers = s.gemaakt_door && s.gemaakt_door.length
+    ? `<span class="makers">door ${s.gemaakt_door.map(m => esc(m)).join(', ')}</span>`
+    : '';
+  return `<a class="k ${nieuw ? 'nieuw' : ''}" href="${esc(s.url)}"><span class="i">${esc(s.icoon || '🔗')}</span><span>
   <span class="n">${esc(s.naam)}</span>${nieuw ? '<span class="tag">nieuw gevonden</span>' : ''}<br><span class="o">${esc(s.omschrijving || '')}</span>
   <span class="regel">${s.status ? `<span class="st st-${esc(s.status)}" title="${esc(STATUS[s.status]?.[1] || '')}">${esc(STATUS[s.status]?.[0] || s.status)}</span>` : ''}
+  ${makers}
   <span data-laatst="${esc(s.repo || '')}">${s.laatst ? 'laatst aangepast ' + datum(s.laatst) : ''}</span></span></span></a>`;
+};
 
 const statusUitleg = () => `<div class="statusuitleg"><h2>Wat betekent de status?</h2><dl>${Object.entries(STATUS).map(([k, [n, u]]) => `<dt><span class="st st-${k}">${n}</span></dt><dd>${u}</dd>`).join('')}</dl></div>`;
 
 async function start() {
-  // logo (beige gekleurd), anders het monogram
   const im = new Image(); im.onload = () => { $('logo').style.setProperty('--logo', `url(${basis}logo.svg)`); $('logo').style.display = 'block'; $('mono').style.display = 'none'; }; im.src = basis + 'logo.svg';
   $('ai').textContent = AI;
   const cfg = await (await fetch(basis + 'sites.json?' + Date.now())).json();
@@ -54,9 +58,7 @@ async function start() {
     for (const [k, m] of Object.entries(MAPPEN)) { const l = sites.filter(s => s.soort === k); if (l.length) h += `<h2><a href="${m.map}/" style="color:inherit;text-decoration:none">${m.naam}</a></h2><div class="grid">${l.map(s => kaart(s)).join('')}</div>`; }
   }
   $('inh').innerHTML = h + statusUitleg();
-  // datums invullen
   for (const repo of [...new Set(sites.map(s => s.repo).filter(Boolean))]) laatsteAanpassing(repo).then(d => { if (d) document.querySelectorAll(`[data-laatst="${CSS.escape(repo)}"]`).forEach(e => { e.textContent = 'laatst aangepast ' + datum(d); }); });
-  // alleen op de hoofdpagina: GitHub Pages-sites die nog niet in de lijst staan
   if (!soort) try {
     const bekend = new Set([...cfg.sites.map(s => s.repo), ...(cfg.verborgen || [])].map(x => x.toLowerCase()));
     const repos = await (await fetch('https://api.github.com/users/brennyc86/repos?per_page=100&type=owner')).json();
