@@ -124,6 +124,18 @@
       "gemaakt_door": [
         "Grok"
       ]
+    },
+    {
+      "naam": "Glimp",
+      "icoon": "🎈",
+      "url": "https://brennyc86.github.io/glimp/",
+      "repo": "glimp",
+      "omschrijving": "Browserextensie: vraag je eigen AI (Gemini, Claude, OpenAI, Grok) naar de pagina die je bekijkt",
+      "soort": "webtool",
+      "status": "experiment",
+      "gemaakt_door": [
+        "Claude"
+      ]
     }
   ]
 }
