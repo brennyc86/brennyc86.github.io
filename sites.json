@@ -136,6 +136,18 @@
       "gemaakt_door": [
         "Claude"
       ]
+    },
+    {
+      "naam": "Mijnenveger",
+      "icoon": "💣",
+      "url": "https://brennyc86.github.io/mijnenveger/",
+      "repo": "mijnenveger",
+      "omschrijving": "Klassieke mijnenveger. Klik om te openen, rechtermuisklik om te vlaggen.",
+      "soort": "game",
+      "status": "experiment",
+      "gemaakt_door": [
+        "Grok"
+      ]
     }
   ]
 }
